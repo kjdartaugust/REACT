@@ -1,10 +1,12 @@
 import React from 'react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {v4 as uuid} from 'uuid'
 
 export default function UserForm(props) {
-  const [name, setName] = useState('')
+  const [name, setName] = useState( '');
   const [email, setEmail] = useState('')
+  
+ 
 // console.log(props)
 const handleName = (e) => {
   setName(e.target.value)
@@ -19,6 +21,7 @@ const handleSubmit = (e) => {
   e.preventDefault();
 
   if (name.length > 0 && email.length > 0) {
+    
      let newUser = {
     name: name,
     email: email,
@@ -28,10 +31,11 @@ const handleSubmit = (e) => {
   props.addUser(newUser)
   setName("")
   setEmail("")
-  }
 
- 
+  }
+  
 }
+
 
   return (
     <>
@@ -53,35 +57,3 @@ const handleSubmit = (e) => {
       </>
   )
 }
-
-
-
-
-
-
-
-
-
-
-
-// export class UserForm extends Component {
-//   constructor() {
-//     this.state = { name: "", email: "" };
-//   }
-//   render() {
-//     return (
-//       <>
-//       <div>
-//          <form>
-//           <label htmlFor="">Email Address</label>
-//      <input type="text" placeholder='email' />
-//          <label htmlFor="">Password</label>
-//       <input type='text' placeholder='Password' />
-
-//       <button type="submit">submit</button>
-//     </form>
-//       </div>
-//       </>
-//     )
-//   }
-// }
