@@ -7,13 +7,16 @@ import Items from './Pages/Items'
 import Details from './Pages/Details'
 import Error from './Pages/Error'
 import Navbar from './Components/Navbar'
+import Layout from './Components/Layout'
+
 
 
 export default function App() {
   return (
-    <div className='flex justify-center bg-orange-300 min-h-screen '>
+   
       <BrowserRouter>
     <Navbar />
+    <Layout>
     <Routes>
       
       <Route path='/' element={<Home />} />
@@ -23,8 +26,9 @@ export default function App() {
       <Route path='/items/:id' element={<Details />} />
       <Route path='*' element={<Error />} />
     </Routes>
+    </Layout>
     </BrowserRouter>
-    </div>
+    
     
     
   )

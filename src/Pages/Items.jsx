@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { Link } from 'react-router-dom'
 
 const foodItems = [
@@ -10,7 +10,7 @@ const foodItems = [
 ]
 
 export default function Items() {
-  return <div>
+  return <div className='max-w min-h-screen bg-green-400 flex justify-center space-x-20'>
 
     {foodItems.map((item) => {
       return(
