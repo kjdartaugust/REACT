@@ -12,7 +12,16 @@ function App() {
   const [error, setError] = useState(null);
   const [cart, setCart] = useState(() => {
   const savedCart = localStorage.getItem("cart");
-  return savedCart ? JSON.parse(savedCart) : [];
+  if (!savedCart) return [];
+
+  const parsedCart = JSON.parse(savedCart);
+
+  // normalize old cart data
+  return parsedCart.map(item =>
+    item.product
+      ? item // already new format
+      : { product: item, quantity: 1 } // old format → new
+  );
 });
 
 useEffect(() => {
@@ -20,17 +29,51 @@ useEffect(() => {
 }, [cart]);
 
   function addToCart(product) {
-  setCart(prevCart => {
-    const exists = prevCart.find(item => item.id === product.id);
-    if (exists) return prevCart;
-    console.log('button has been clicked');
-    
-    return [...prevCart, product];
+   setCart(prevCart => {
+    const existingItem = prevCart.find(
+      item => item.product.id === product.id
+    );
+
+    if (existingItem) {
+      return prevCart.map(item =>
+        item.product.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+
+    return [
+      ...prevCart,
+      { product: product, quantity: 1 }
+    ];
   });
 }
 
+function increaseQuantity(id) {
+  setCart(prevCart =>
+    prevCart.map(item =>
+      item.product.id === id
+        ? { ...item, quantity: item.quantity + 1 }
+        : item
+    )
+  );
+}
+
+function decreaseQuantity(id) {
+  setCart(prevCart =>
+    prevCart
+      .map(item =>
+        item.product.id === id
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      )
+      .filter(item => item.quantity > 0)
+  );
+}
+
+
 function isInCart(id) {
-  return cart.some(item => item.id === id);
+  // return cart.some(item => item.id === id);
   
 }
 
@@ -89,7 +132,7 @@ function removeFromCart(id) {
         />
 
         <Route path="/products/:id" element={<ProductDetails />} />
-        <Route path="/cart" element={<Cart cart={cart} onRemove={removeFromCart} />}/>
+        <Route path="/cart" element={<Cart cart={cart} onIncrease={increaseQuantity} onDecrease={decreaseQuantity} onRemove={removeFromCart} />}/>
         
 
       </Routes>
